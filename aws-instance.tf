@@ -15,7 +15,7 @@ resource "aws_default_vpc" "default" {
 #security group
 
 resource "aws_security_group" "mysecuritygroup" {
-  name        = "ec2-sg"
+  name        = "ec2-sg-updated"
   description = "This is my security group which acts as a firewall for my ec2 instance"
   vpc_id      = aws_default_vpc.default.id
 
@@ -51,7 +51,7 @@ resource "aws_security_group" "mysecuritygroup" {
   }
 
   tags = {
-    Name = "ec2-sg"
+    Name = "ec2-sg-updated"
   }
 
 }
@@ -68,8 +68,9 @@ resource "aws_instance" "ec2-instance" {
   # count = 3 #meta arguments
   for_each=tomap(
     {
-      prakash-instance-1="t2.micro"
-      prakash-instance-2="t2.medium"
+      prakash-instance-123="t2.micro"
+      prakash-instance-21="t2.medium"
+      prakash-instance-new="t2.micro"
     }
   )
 
@@ -86,7 +87,12 @@ resource "aws_instance" "ec2-instance" {
 }
 
 
-resource "aws_instance" "prakash-instance" {
-  ami="unknown"
-  instance_type="unknown"
-}
+# resource "aws_instance" "prakash-instance-1" {
+#   ami="unknown"
+#   instance_type="unknown"
+# }
+
+# resource "aws_instance" "prakash-instance-2" {
+#   ami="unknown"
+#   instance_type="unknown"
+# }
